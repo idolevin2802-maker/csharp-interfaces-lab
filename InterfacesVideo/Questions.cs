@@ -27,8 +27,62 @@ Drone הוא כלי תחבורה המסוגל לעוף. כדי להפעיל או
 מחזירות ערך. ההודעות ואחוז הסוללה מאפשרים לעקוב אחר הפעולות.
 */
 
-public class Drone
+public class Drone : Vehicle, IFlyable, IChargeable
 {
+    private string model;
+    private int battery;
+
+    public Drone(string model, int battery)
+    {
+        this.model = model;
+        this.battery = battery;
+    }
+
+    public string GetModel()
+    {
+        return model;
+    }
+    public int GetBattery()
+    {
+        return battery;
+    }
+    public void SetBattery(int battery)
+    {
+        this.battery = battery;
+    }
+
+    public void Fly()
+    {
+        if (battery < 10)
+        {
+            Console.WriteLine($"Drone {model} cannot take off. Battery is too low.");
+        }
+        else
+        {
+            Console.WriteLine($"Drone {model} is flying.");
+            battery -= 10;
+        }
+    }
+    public void Charge()
+    {
+        battery = 100;
+        Console.WriteLine($"Drone {model} is charging. Battery is now {battery}%.");
+    }
+    public string ChargingStatus()
+    {
+        if (battery < 10)
+        {
+            return "Empty";
+        }
+        else if (battery < 30)
+        {
+            return "Low";
+        }
+        else
+        {
+            return "Ready";
+        }
+    }
 }
 
 /*

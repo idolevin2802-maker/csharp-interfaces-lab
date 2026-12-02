@@ -26,24 +26,59 @@ public class Superman : SuperHero, IFlyable
 
 public class ElectricCar : Vehicle, IChargeable
 {
+    public Battery { get; set; } = 0;
+
     public void Charge()
     {
-        Console.WriteLine("Charging electric car");
+    Battery = 100;
+    Console.WriteLine("Charging electric car");
+    }
+    
+    public string ChargingStatus()
+    {
+    if (Battery >= 50)
+        return "ready";
+    if (Battery >= 20)
+        return "low";
+  
+        return "empty";
     }
 }
 
 public class Phone : Device, IChargeable
 {
+    public int Battery { get; set; } = 0;
     public void Charge()
     {
+        Battery = 100;
         Console.WriteLine("Charging phone");
+    }
+    public string ChargingStatus()
+    {
+        if (Battery >= 40)
+            return "ready";
+        if (Battery >= 15)
+            return "low";
+
+        return "empty";
     }
 }
 
 public class RobotVacuum : Appliance, IChargeable
 {
+    public int Battery { get; set; } = 0;
     public void Charge()
     {
+        Battery = 100;
         Console.WriteLine("Charging robot vacuum");
+    }
+    public string ChargingStatus()
+    {
+        if (Battery >= 20)
+            return "ready";
+        if (Battery >= 5)
+            return "low";
+
+        return "empty";
     }
 }

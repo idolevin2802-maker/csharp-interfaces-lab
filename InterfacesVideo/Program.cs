@@ -4,13 +4,13 @@ public class Program
 {
     public static void Main()
     {
-        // משימה 2: צרו כאן את אובייקט ה-Drone לאחר מימוש המחלקה.
+        Drone drone = new Drone("SkyMini",0);
 
         IFlyable[] flyers =
         {
             new Bird(),
             new Airplane(),
-            new Superman()
+            new Superman(), drone
             // משימה 2: הוסיפו גם את ההפניה לרחפן שיצרתם.
         };
 
@@ -18,7 +18,7 @@ public class Program
         {
             new ElectricCar(),
             new Phone(),
-            new RobotVacuum()
+            new RobotVacuum(), drone
             // משימה 2: הוסיפו את ההפניה לאותו רחפן.
         };
 
@@ -27,11 +27,18 @@ public class Program
         Console.WriteLine("--- Charge through IChargeable[] ---");
         ChargeAll(devices);
         // משימה 3: הדפיסו שוב מצבי סוללה דרך devices לאחר הטעינה.
+        foreach (IChargeable device in devices)
+        {
+            Console.WriteLine(device.chargingStatus());
+        }
+
+
+
 
         Console.WriteLine("--- Fly through IFlyable[] ---");
         FlyAll(flyers);
         // משימה 2: הדפיסו כאן את אחוז הסוללה של הרחפן לאחר הטיסה.
-
+        Console.WriteLine($"Drone battery after flying: {drone.GetBattery()}%");
         object[] items =
         {
             new Phone(),
